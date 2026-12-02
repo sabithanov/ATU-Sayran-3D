@@ -124,6 +124,7 @@
       document.querySelector("#unity-loading-bar").style.display = "block";
 
       var script = document.createElement("script");
+      config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1); // ATU: speed
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
