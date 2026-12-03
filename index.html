@@ -131,6 +131,16 @@
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
               }).then((unityInstance) => {
                 document.querySelector("#unity-loading-bar").style.display = "none";
+                (function (m) { // ATU: adaptive resolution
+                  var s = [1, .85, .7, .55], i = 0, n = 0, t0 = 0;
+                  function tick(t) {
+                    if (!t0) t0 = t; n++;
+                    if (t - t0 >= 2000) { var fps = n * 1000 / (t - t0); n = 0; t0 = t;
+                      if (!document.hidden && fps < 30 && i < s.length - 1) { m.devicePixelRatio = s[++i]; console.log('ATU resolution ' + s[i] + ' at ' + fps.toFixed(1) + ' fps'); } }
+                    requestAnimationFrame(tick);
+                  }
+                  setTimeout(function () { requestAnimationFrame(tick); }, 6000);
+                })(unityInstance.Module);
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };
