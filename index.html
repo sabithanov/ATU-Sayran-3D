@@ -19,6 +19,7 @@
     <title>ATU Сайран — 3D кампус</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+    <style>/* ATU: fill */ body { overflow: hidden; background: #1F1F20 } #unity-container.unity-desktop { left: 0; top: 0; transform: none } #unity-build-title { color: #9fb3cc }</style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -117,8 +118,7 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "1280px";
-        canvas.style.height = "720px";
+        canvas.style.width = "100vw"; canvas.style.height = "calc(100vh - 38px)"; // ATU: fill the window
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
